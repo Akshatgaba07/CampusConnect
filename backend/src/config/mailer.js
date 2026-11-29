@@ -1,9 +1,20 @@
-const nodemailer = require('nodemailer');
+
+const emailjs = require('@emailjs/nodejs');
 const env = require('./env');
-// Outlook SMTP: STARTTLS on 587. Needs an account with SMTP AUTH enabled + app password (see docs/setup-guide.md).
-const transporter = nodemailer.createTransport({
-  host: env.smtp.host, port: env.smtp.port, secure: false, requireTLS: true,
-  auth: { user: env.smtp.user, pass: env.smtp.pass },
-  tls: { minVersion: 'TLSv1.2' },
-});
-module.exports = { transporter, from: env.smtp.from };
+
+async function sendOtpMail(to, otp) {
+  return emailjs.send(
+    env.emailjs.serviceId,
+    env.emailjs.templateId,
+    {
+      to_email: to,
+      otp: otp,
+    },
+    {
+      publicKey: env.emailjs.publicKey,
+      privateKey: env.emailjs.privateKey,
+    }
+  );
+}
+
+module.exports = { sendOtpMail };

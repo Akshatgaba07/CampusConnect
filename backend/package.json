@@ -13,6 +13,7 @@
     "migrate:deploy": "prisma migrate deploy"
   },
   "dependencies": {
+    "@emailjs/nodejs": "^5.0.2",
     "@prisma/client": "5.22.0",
     "@socket.io/redis-adapter": "8.3.0",
     "bcrypt": "5.1.1",
