@@ -8,15 +8,52 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum Role { STUDENT ADMIN }
-enum UserStatus { ACTIVE SUSPENDED }
-enum OtpPurpose { REGISTER RESET }
-enum EventStatus { DRAFT PUBLISHED CANCELLED COMPLETED }
-enum SlotMode { OFFLINE ONLINE HYBRID }
-enum SeatStatus { AVAILABLE HELD BOOKED }
-enum BookingStatus { PENDING CONFIRMED CANCELLED EXPIRED }
-enum NotificationStatus { PENDING SENT FAILED }
+enum Role {
+  STUDENT
+  ADMIN
+}
 
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum OtpPurpose {
+  REGISTER
+  RESET
+}
+
+enum EventStatus {
+  DRAFT
+  PUBLISHED
+  CANCELLED
+  COMPLETED
+}
+
+enum SlotMode {
+  OFFLINE
+  ONLINE
+  HYBRID
+}
+
+enum SeatStatus {
+  AVAILABLE
+  HELD
+  BOOKED
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  EXPIRED
+}
+
+enum NotificationStatus {
+  PENDING
+  SENT
+  FAILED
+}
 model User {
   id            String   @id @default(uuid()) @db.Uuid
   email         String   @unique
