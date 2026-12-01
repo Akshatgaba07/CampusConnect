@@ -1,5 +1,5 @@
 server:
-  port: 8081
+  port: ${PORT:8081}
 spring:
   datasource:
     url: ${QR_DB_URL:jdbc:postgresql://localhost:5432/campusconnect}
